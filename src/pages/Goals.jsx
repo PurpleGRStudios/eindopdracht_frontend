@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
+import GoalList from '../components/GoalList'
 import { useAuth } from '../context/AuthContext'
 import { createItem, deleteItem, getItems, updateItem } from '../services/noviApi'
-
-const OPEN = 'open'
-const DONE = 'behaald'
+import { DONE, OPEN } from '../utils/goalStatus'
 
 export default function Goals() {
   const { user } = useAuth()
@@ -66,25 +65,5 @@ export default function Goals() {
       <GoalList title={`Open (${open.length})`} goals={open} onToggle={toggle} onRemove={remove} toggleLabel="Markeer als behaald" />
       <GoalList title={`Behaald (${done.length})`} goals={done} onToggle={toggle} onRemove={remove} toggleLabel="Weer openen" />
     </section>
-  )
-}
-
-function GoalList({ title, goals, onToggle, onRemove, toggleLabel }) {
-  if (goals.length === 0) return null
-  return (
-    <>
-      <h2>{title}</h2>
-      <ul className="workout-list">
-        {goals.map((goal) => (
-          <li key={goal.id} className="card goal-item">
-            <span className={goal.status === DONE ? 'goal-done' : ''}>{goal.description}</span>
-            <span className="goal-actions">
-              <button className="link-btn" onClick={() => onToggle(goal)}>{toggleLabel}</button>
-              <button className="link-btn" onClick={() => onRemove(goal)}>Verwijderen</button>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </>
   )
 }
