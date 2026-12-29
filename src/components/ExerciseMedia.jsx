@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './ExerciseMedia.css'
 
 // Afbeeldingen als referentie, video op aanvraag (bestanden kunnen tientallen MB groot zijn).
 export default function ExerciseMedia({ exercise }) {
