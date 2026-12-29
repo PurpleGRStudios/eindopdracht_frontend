@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { searchExercises } from '../services/wgerApi'
+import './ExercisePicker.css'
 
 export default function ExercisePicker({ onSelect }) {
   const [term, setTerm] = useState('')

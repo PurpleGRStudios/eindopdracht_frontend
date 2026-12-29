@@ -85,22 +85,8 @@ select {
 .form-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 24px; }
 .form-row label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 500; }
 .form-row .grow { flex: 1; min-width: 160px; }
-.workout-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.workout-item { display: flex; align-items: center; gap: 16px; color: var(--text); }
-.workout-item:hover { border-color: var(--primary); }
-.detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.detail-header h1, .detail-header h3 { margin: 8px 0; }
 .btn-danger { background: #d92d20; }
 .btn-danger:hover { background: #b42318; }
-.picker { margin-bottom: 24px; }
-.picker-results { list-style: none; padding: 0; margin: 8px 0 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
-.picker-results li { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-.picker-results li:last-child { border-bottom: 0; }
-.exercise-block { margin-bottom: 16px; }
-.sets-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-.sets-table th, .sets-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); }
-.set-form { display: flex; flex-wrap: wrap; gap: 8px; }
-.set-form input { width: 140px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .tile { display: flex; flex-direction: column; gap: 6px; }
 .tile strong { font-size: 2rem; line-height: 1.1; }
