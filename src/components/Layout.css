@@ -59,5 +59,6 @@
 
 @media (max-width: 720px) {
   .navbar { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 8px; }
-  .navbar nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+  .navbar nav { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 0; }
+  .navbar nav a { padding: 8px 5px; font-size: 0.875rem; }
 }
