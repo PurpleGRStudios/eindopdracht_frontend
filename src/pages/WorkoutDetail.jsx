@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ExercisePicker from '../components/ExercisePicker'
+import SetForm from '../components/SetForm'
 import { useAuth } from '../context/AuthContext'
 import { createItem, deleteItem, getItem, getItems } from '../services/noviApi'
+import './WorkoutDetail.css'
 
 async function fetchAll(id, userId) {
   const workout = await getItem('workouts', id)
@@ -146,31 +148,5 @@ export default function WorkoutDetail() {
         )
       })}
     </section>
-  )
-}
-
-function SetForm({ onAdd }) {
-  const [reps, setReps] = useState('')
-  const [weight, setWeight] = useState('')
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    onAdd(Number(reps), Number(weight))
-    setReps('')
-    setWeight('')
-  }
-
-  return (
-    <form className="set-form" onSubmit={handleSubmit}>
-      <input
-        type="number" min="1" max="1000" step="1" placeholder="Herhalingen"
-        value={reps} onChange={(e) => setReps(e.target.value)} required aria-label="Herhalingen"
-      />
-      <input
-        type="number" min="0" max="1000" step="0.5" placeholder="Gewicht (kg)"
-        value={weight} onChange={(e) => setWeight(e.target.value)} required aria-label="Gewicht in kg"
-      />
-      <button className="btn" type="submit">Set toevoegen</button>
-    </form>
   )
 }
