@@ -3,6 +3,7 @@ import ExerciseMedia from '../components/ExerciseMedia'
 import {
   browseExercises, getCategories, getExercisesByIds, getVideoExerciseIds, searchExercises,
 } from '../services/wgerApi'
+import './Exercises.css'
 
 const PAGE_SIZE = 24
 
