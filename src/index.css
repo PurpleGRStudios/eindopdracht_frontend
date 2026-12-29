@@ -49,8 +49,6 @@ input {
   font: inherit;
 }
 input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
-.filters { display: flex; gap: 12px; margin-bottom: 20px; }
-.filters input { flex: 1; }
 select {
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -58,26 +56,6 @@ select {
   background: var(--surface);
   font: inherit;
 }
-.exercise-grid {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-.exercise-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-.exercise-card h3 { margin: 0; font-size: 1.05rem; }
-.exercise-detail { font-size: 0.9rem; }
-.exercise-detail p { margin: 0 0 8px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag {
   padding: 2px 8px;
@@ -135,17 +113,6 @@ select {
 .goal-actions { display: flex; gap: 16px; flex-shrink: 0; }
 .goal-done { text-decoration: line-through; color: var(--muted); }
 @media (max-width: 520px) { .goal-item { flex-direction: column; align-items: flex-start; } }
-.check { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.9rem; }
-.check input { margin: 0; }
-.card-thumb { width: 100%; height: 150px; object-fit: contain; background: #fff; border-radius: 6px; border: 1px solid var(--border); }
-.media { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
-.media video { width: 100%; max-height: 260px; border-radius: 6px; background: #000; }
-.video-btn { position: relative; width: 100%; min-height: 120px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: #f2f4f7; cursor: pointer; overflow: hidden; }
-.video-btn img { width: 100%; max-height: 200px; object-fit: contain; display: block; opacity: 0.55; }
-.video-btn .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary-dark); }
-.media-images { display: flex; flex-wrap: wrap; gap: 8px; }
-.media-images img { height: 110px; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
-.media-credit { font-size: 0.75rem; margin: 0; }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .error {
   margin: 0;
@@ -154,4 +121,10 @@ select {
   background: #fef3f2;
   color: #b42318;
   font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  h1 {
+    font-size: 1.6rem;
+  }
 }
