@@ -1,0 +1,23 @@
+.picker {
+  margin-bottom: 24px;
+}
+
+.picker-results {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.picker-results li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.picker-results li:last-child {
+  border-bottom: 0;
+}
