@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from 'recharts'
+import { Bar, BarChart, Line, LineChart, ResponsiveContainer, Tooltip } from 'recharts'
+import ChartAxes from '../components/ChartAxes'
+import ChartCard from '../components/ChartCard'
 import { useAuth } from '../context/AuthContext'
 import { getItems } from '../services/noviApi'
 import { buildWeekly, distinctExercises, progression, setsPerMuscle } from '../utils/stats'
+import './Dashboard.css'
 
 const CHUNK = 40
 
@@ -34,28 +35,6 @@ const tooltipStyle = {
   border: '1px solid var(--border)',
   borderRadius: 6,
   fontSize: 13,
-}
-
-function ChartCard({ title, children }) {
-  return (
-    <section className="card chart-card">
-      <h2>{title}</h2>
-      <div className="chart-box">{children}</div>
-    </section>
-  )
-}
-
-function Axes({ yUnit }) {
-  return (
-    <>
-      <CartesianGrid vertical={false} stroke="var(--grid)" />
-      <XAxis dataKey="x" stroke="var(--axis)" tick={{ fill: 'var(--muted-ink)', fontSize: 12 }} tickLine={false} />
-      <YAxis
-        stroke="var(--axis)" tick={{ fill: 'var(--muted-ink)', fontSize: 12 }} tickLine={false}
-        axisLine={false} allowDecimals={false} unit={yUnit} width={yUnit ? 56 : 36}
-      />
-    </>
-  )
 }
 
 export default function Dashboard() {
@@ -127,7 +106,7 @@ export default function Dashboard() {
         <ChartCard title="Workouts per week (laatste 8 weken)">
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={stats.weekly}>
-              <Axes />
+              <ChartAxes />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'var(--grid)', opacity: 0.5 }} formatter={(v) => [v, 'Workouts']} labelFormatter={(l) => `Week van ${l}`} />
               <Bar dataKey="workouts" fill="var(--series-1)" radius={[4, 4, 0, 0]} maxBarSize={40} />
             </BarChart>
@@ -137,7 +116,7 @@ export default function Dashboard() {
         <ChartCard title="Trainingsvolume per week (kg)">
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={stats.weekly}>
-              <Axes yUnit=" kg" />
+              <ChartAxes yUnit=" kg" />
               <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`${v} kg`, 'Volume']} labelFormatter={(l) => `Week van ${l}`} />
               <Line
                 type="monotone" dataKey="volume" stroke="var(--series-1)" strokeWidth={2}
@@ -158,7 +137,7 @@ export default function Dashboard() {
               </select>
               <ResponsiveContainer width="100%" height={220}>
                 <LineChart data={trend}>
-                  <Axes yUnit=" kg" />
+                  <ChartAxes yUnit=" kg" />
                   <Tooltip contentStyle={tooltipStyle} formatter={(v) => [`${v} kg`, 'Zwaarste set']} />
                   <Line
                     type="monotone" dataKey="weight" stroke="var(--series-1)" strokeWidth={2}
@@ -177,7 +156,7 @@ export default function Dashboard() {
           ) : (
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={stats.muscles}>
-                <Axes />
+                <ChartAxes />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'var(--grid)', opacity: 0.5 }} formatter={(v) => [v, 'Sets']} />
                 <Bar dataKey="sets" fill="var(--series-1)" radius={[4, 4, 0, 0]} maxBarSize={40} />
               </BarChart>
