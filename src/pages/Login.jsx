@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import './AuthForm.css'
 
 export default function Login() {
   const { login, isLoggedIn } = useAuth()
