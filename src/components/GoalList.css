@@ -1,0 +1,33 @@
+.goal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.goal-done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .goal-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
