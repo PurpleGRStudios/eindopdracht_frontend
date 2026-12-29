@@ -17,21 +17,21 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 export default function App() {
   return (
     <Suspense fallback={<p className="muted" style={{ padding: 24 }}>Laden...</p>}>
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/workouts" element={<Workouts />} />
-          <Route path="/workouts/:id" element={<WorkoutDetail />} />
-          <Route path="/exercises" element={<Exercises />} />
-          <Route path="/goals" element={<Goals />} />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/workouts" element={<Workouts />} />
+            <Route path="/workouts/:id" element={<WorkoutDetail />} />
+            <Route path="/exercises" element={<Exercises />} />
+            <Route path="/goals" element={<Goals />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
         </Route>
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+      </Routes>
     </Suspense>
   )
 }
